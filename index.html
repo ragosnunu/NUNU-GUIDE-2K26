@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nunu & Willump — Guia Definitivo | League of Legends</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Fantasia Freljord) e Inter (UI Moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        freljord: {
+                            deep: '#040914',
+                            night: '#091428',
+                            slate: '#0F223D',
+                            ice: '#38BDF8',
+                            frost: '#BAE6FD',
+                            glow: '#7DD3FC',
+                            gold: '#C8AA6E',
+                            magic: '#67E8F9',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A5F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+
+        /* Glassmorphism e efeitos de gelo */
+        .glass-panel {
+            background: rgba(9, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(125, 211, 252, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .ice-text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 50%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #F0E6D2 0%, #C8AA6E 60%, #8C6D32 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Canvas de neve */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.6;
+        }
+
+        /* Animação de entrada suave */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill Tab Active */
+        .skill-btn.active {
+            border-color: #38BDF8;
+            background: rgba(56, 189, 248, 0.15);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: scale(1.08);
+        }
+
+        /* Cursor personalizado: Svellsongur (Flauta Mágica de Freljord) */
+        body {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23BAE6FD'/%3E%3Cstop offset='50%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23C8AA6E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 3 L26 20 L22 24 L3 3 Z' fill='url(%23g)' stroke='%23040914' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9' r='1.3' fill='%23040914'/%3E%3Ccircle cx='14' cy='13' r='1.3' fill='%23040914'/%3E%3Ccircle cx='19' cy='17' r='1.3' fill='%23040914'/%3E%3Cpath d='M2 2 L5 5' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 2 2, auto;
+        }
+        a, button, [onclick], .cursor-pointer {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='50%25' stop-color='%237DD3FC'/%3E%3Cstop offset='100%25' stop-color='%23F0E6D2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 3 L26 20 L22 24 L3 3 Z' fill='url(%23g2)' stroke='%2338BDF8' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9' r='1.4' fill='%23091428'/%3E%3Ccircle cx='14' cy='13' r='1.4' fill='%23091428'/%3E%3Ccircle cx='19' cy='17' r='1.4' fill='%23091428'/%3E%3Ccircle cx='3' cy='3' r='2.5' fill='%237DD3FC' opacity='0.85'/%3E%3C/svg%3E") 2 2, pointer !important;
+        }
+    </style>
+</head>
+<body class="bg-freljord-deep text-slate-100 font-sans antialiased selection:bg-freljord-ice selection:text-freljord-deep overflow-x-hidden">
+
+    <!-- Canvas de Partículas de Neve -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Barra de Navegação Superior -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-freljord-ice to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-snowflake text-white text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg tracking-wider text-white leading-none">NUNU & WILLUMP</span>
+                        <span class="text-[10px] tracking-[0.25em] text-freljord-glow uppercase font-semibold mt-0.5">O Garoto e seu Yeti</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#lore" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Lore</a>
+                    <a href="#habilidades" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Habilidades</a>
+                    <a href="#combos" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Combos</a>
+                    <a href="#builds" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Runas & Builds</a>
+                    <a href="#gameplay" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Gameplay</a>
+                    <a href="#skins" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Skins</a>
+                    <a href="#dicas" class="px-3 py-2 text-sm font-medium text-slate-300 hover:text-freljord-glow transition-colors rounded-lg hover:bg-white/5">Dicas</a>
+                    <!-- Botão de Som (Efeito Passiva) -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="Ligar/Desligar som mágico" class="ml-2 w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-freljord-glow hover:bg-sky-500/20 transition-colors">
+                        <i id="sound-icon" class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                </nav>
+
+                <!-- Botão Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden glass-panel border-t border-sky-500/20 px-4 pt-2 pb-6 space-y-1">
+            <a href="#lore" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Lore & Universo</a>
+            <a href="#habilidades" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Habilidades</a>
+            <a href="#combos" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Combos & Mecânicas</a>
+            <a href="#builds" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Runas & Builds</a>
+            <a href="#gameplay" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Guia de Gameplay</a>
+            <a href="#skins" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Galeria de Skins</a>
+            <a href="#dicas" class="block px-4 py-3 text-base font-medium text-slate-200 hover:text-freljord-glow hover:bg-white/5 rounded-xl">Dicas Avançadas</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (HOME) -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Imagem de Fundo com Overlay Gradiente -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_44.jpg" 
+                 onerror="this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_0.jpg'"
+                 alt="Nunu & Willump Noite Apavorante Splash Art" 
+                 class="w-full h-full object-cover object-center scale-105 opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-t from-freljord-deep via-freljord-deep/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-freljord-deep via-freljord-deep/70 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-freljord-glow text-xs font-semibold tracking-widest uppercase mb-6 animate-float">
+                    <i class="fa-solid fa-compass"></i> Guia Oficial da Selva • Freljord
+                </div>
+                
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-4">
+                    <span class="ice-text-gradient">NUNU &</span><br>
+                    <span class="text-white">WILLUMP</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8 font-light">
+                    "A aventura é melhor quando compartilhada!" Domine o controle de objetivos, ganks imparáveis e a magia do gelo puro com o guia mais completo e interativo da dupla mais carismática de Runeterra.
+                </p>
+
+                <!-- Badges de Estatísticas Rápidas -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+                    <div class="glass-panel rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Função</div>
+                        <div class="text-sm font-bold text-freljord-frost"><i class="fa-solid fa-tree mr-1 text-emerald-400"></i> Selva</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Classe</div>
+                        <div class="text-sm font-bold text-freljord-frost"><i class="fa-solid fa-shield-halved mr-1 text-sky-400"></i> Tanque / AP</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Dificuldade</div>
+                        <div class="text-sm font-bold text-amber-300">Baixa - Média</div>
+                    </div>
+                    <div class="glass-panel rounded-xl p-3.5 text-center">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Região</div>
+                        <div class="text-sm font-bold text-sky-300"><i class="fa-solid fa-snowflake mr-1"></i> Freljord</div>
+                    </div>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#habilidades" class="px-8 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold shadow-lg shadow-sky-500/30 transition-all hover:scale-105 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-sparkles"></i> Explorar Habilidades
+                    </a>
+                    <a href="#builds" class="px-8 py-4 rounded-xl glass-panel hover:bg-white/10 text-freljord-frost font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-gem"></i> Ver Runas & Builds
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <a href="#lore" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-slate-400 hover:text-freljord-glow transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- 2. LORE & UNIVERSO -->
+    <section id="lore" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">História & Universo</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">O Coração de Freljord</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-freljord-ice to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Texto Lore -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="glass-panel rounded-2xl p-8 relative overflow-hidden">
+                        <i class="fa-solid fa-quote-left text-5xl text-sky-500/15 absolute top-4 right-6"></i>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            Era uma vez um garotinho chamado <strong class="text-white">Nunu</strong> que queria provar ser um herói matando um monstro temível. Mas ele logo descobriu que a besta — um antigo e mágico <strong class="text-freljord-frost">Yeti chamado Willump</strong> — não passava de uma criatura solitária e gentil que só precisava de um amigo.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            Unidos pela magia ancestral da gema de Gelo Verdadeiro e por um amor compartilhado por bolas de neve, os dois agora viajam por toda Freljord, transformando sonhos e imaginação em realidade mágica a cada passo que dão.
+                        </p>
+                        <p class="text-slate-400 text-sm italic border-l-2 border-freljord-ice pl-4">
+                            "A magia não está na espada de um guerreiro, mas no riso de duas crianças — mesmo que uma delas seja gigante e peluda."
+                        </p>
+                    </div>
+
+                    <!-- Curiosidades -->
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="glass-panel rounded-xl p-5 glass-panel-hover">
+                            <i class="fa-solid fa-flute text-freljord-ice text-xl mb-2"></i>
+                            <h3 class="font-bold text-white text-sm mb-1">A Flauta mágica</h3>
+                            <p class="text-xs text-slate-400">Nunu toca uma flauta esculpida em madeira de Freljord chamada <em>Svellsongur</em> para guiar sua imaginação.</p>
+                        </div>
+                        <div class="glass-panel rounded-xl p-5 glass-panel-hover">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-2"></i>
+                            <h3 class="font-bold text-white text-sm mb-1">Lissandra & o Yeti</h3>
+                            <p class="text-xs text-slate-400">Willump é o último guardião dos antigos Yetis, cujo poder foi selado para conter os Observadores.</p>
+                        </div>
+                        <div class="glass-panel rounded-xl p-5 glass-panel-hover">
+                            <i class="fa-solid fa-music text-amber-300 text-xl mb-2"></i>
+                            <h3 class="font-bold text-white text-sm mb-1">Alma Infantil</h3>
+                            <p class="text-xs text-slate-400">Na visão de Nunu, todos os inimigos são apenas monstros de uma grande história de aventura!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Visual Lore -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-2xl overflow-hidden glass-panel p-2 group">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nunu_0.jpg" 
+                             onerror="this.src='https://placehold.co/600x900/0F223D/BAE6FD?text=Nunu+%26+Willump'"
+                             alt="Nunu & Willump Arte" 
+                             class="w-full h-[460px] object-cover object-top rounded-xl group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-freljord-deep via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="text-xs font-bold tracking-widest text-freljord-glow uppercase">Dupla Inseparável</div>
+                            <div class="font-display text-2xl font-bold text-white">Guardiões do Gelo Verdadeiro</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HABILIDADES -->
+    <section id="habilidades" class="py-24 bg-freljord-night/40 border-y border-sky-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Kit do Campeão</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Habilidades</h2>
+                <p class="text-slate-400">Clique em cada ícone para ver os detalhes, tempo de recarga e dicas.</p>
+            </div>
+
+            <!-- Botões das Skills -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10 reveal">
+                <button id="btn-skill-P" onclick="selectSkill('P')" class="skill-btn active w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/10 p-1 transition-all relative">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/NunuPassive.png" onerror="this.src='https://placehold.co/80x80/0F223D/38BDF8?text=P'" alt="Passiva" class="w-full h-full object-cover rounded-xl">
+                    <span class="absolute -bottom-2 -right-2 px-1.5 py-0.5 rounded bg-freljord-deep border border-sky-400/50 text-[10px] font-bold text-freljord-glow">P</span>
+                </button>
+                <button id="btn-skill-Q" onclick="selectSkill('Q')" class="skill-btn w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/10 p-1 transition-all relative">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuQ.png" onerror="this.src='https://placehold.co/80x80/0F223D/38BDF8?text=Q'" alt="Q" class="w-full h-full object-cover rounded-xl">
+                    <span class="absolute -bottom-2 -right-2 px-1.5 py-0.5 rounded bg-freljord-deep border border-sky-400/50 text-[10px] font-bold text-freljord-glow">Q</span>
+                </button>
+                <button id="btn-skill-W" onclick="selectSkill('W')" class="skill-btn w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/10 p-1 transition-all relative">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuW.png" onerror="this.src='https://placehold.co/80x80/0F223D/38BDF8?text=W'" alt="W" class="w-full h-full object-cover rounded-xl">
+                    <span class="absolute -bottom-2 -right-2 px-1.5 py-0.5 rounded bg-freljord-deep border border-sky-400/50 text-[10px] font-bold text-freljord-glow">W</span>
+                </button>
+                <button id="btn-skill-E" onclick="selectSkill('E')" class="skill-btn w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/10 p-1 transition-all relative">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuE.png" onerror="this.src='https://placehold.co/80x80/0F223D/38BDF8?text=E'" alt="E" class="w-full h-full object-cover rounded-xl">
+                    <span class="absolute -bottom-2 -right-2 px-1.5 py-0.5 rounded bg-freljord-deep border border-sky-400/50 text-[10px] font-bold text-freljord-glow">E</span>
+                </button>
+                <button id="btn-skill-R" onclick="selectSkill('R')" class="skill-btn w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-white/10 p-1 transition-all relative">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuR.png" onerror="this.src='https://placehold.co/80x80/0F223D/38BDF8?text=R'" alt="R" class="w-full h-full object-cover rounded-xl">
+                    <span class="absolute -bottom-2 -right-2 px-1.5 py-0.5 rounded bg-freljord-deep border border-sky-400/50 text-[10px] font-bold text-freljord-glow">R</span>
+                </button>
+            </div>
+
+            <!-- Card de Detalhes da Skill -->
+            <div id="skill-detail-card" class="glass-panel rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto reveal">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. COMBOS & MECÂNICAS -->
+    <section id="combos" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Execução & Domínio</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Combos & Mecânicas</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-freljord-ice to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Combo 1: Gank Padrão -->
+                <div class="glass-panel rounded-2xl p-6 glass-panel-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-freljord-glow text-[10px] font-bold uppercase">Essencial</span>
+                            <i class="fa-solid fa-snowflake text-freljord-ice"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Gank Imparável</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Aproxime-se rolando o <strong>W</strong> pela rota ou rio para levantar o alvo, jogue o <strong>E</strong> imediatamente para aplicar lentidão e garantir o enraizamento, e finalize com <strong>R</strong> se precisar de dano extra.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-freljord-frost bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="px-2 py-1 rounded bg-sky-500/30">W</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                        <span class="px-2 py-1 rounded bg-sky-500/30">E</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                        <span class="px-2 py-1 rounded bg-sky-500/30">Q</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                        <span class="px-2 py-1 rounded bg-purple-500/30">R</span>
+                    </div>
+                </div>
+
+                <!-- Combo 2: Q + Smite -->
+                <div class="glass-panel rounded-2xl p-6 glass-panel-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase">Objetivos</span>
+                            <i class="fa-solid fa-dragon text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Segurar Objetivos (Q + Smite)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Use o <strong>Q (Consumir)</strong> e o <strong>Golpear (Smite)</strong> no exato mesmo instante. Você causa até <strong>2400 de dano verdadeiro</strong> instantâneo, vencendo praticamente qualquer disputa de Dragão ou Barão.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-emerald-200 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="px-2 py-1 rounded bg-emerald-500/30">Q</span> <span class="text-slate-400">+</span>
+                        <span class="px-2 py-1 rounded bg-amber-500/30">Smite</span>
+                        <span class="ml-auto text-[10px] text-emerald-400">Instantâneo</span>
+                    </div>
+                </div>
+
+                <!-- Combo 3: Flash + W Instantâneo (AVANÇADO) -->
+                <div class="glass-panel rounded-2xl p-6 glass-panel-hover border border-amber-400/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">Avançado</span>
+                            <i class="fa-solid fa-bolt text-amber-400"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Flash + W Instantâneo</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Aperte <strong>Flash</strong> em direção ao alvo e imediatamente ative o <strong>W</strong> para um <em>insta knock-up</em> em alvos muito rápidos ou sem tempo de reação. Ideal para pegar carries fora de posição.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-200 bg-white/5 p-3 rounded-xl border border-amber-400/20">
+                        <span class="px-2 py-1 rounded bg-amber-500/30">Flash</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                        <span class="px-2 py-1 rounded bg-sky-500/30">W (Insta)</span> <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
+                        <span class="px-2 py-1 rounded bg-sky-500/30">E</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RUNAS & BUILDS -->
+    <section id="builds" class="py-24 bg-freljord-night/40 border-y border-sky-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Configurações Atualizadas</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Runas & Builds</h2>
+                <p class="text-slate-400">Escolha o estilo de jogo ideal para a sua partida.</p>
+            </div>
+
+            <!-- Botões das Builds -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal">
+                <button id="btn-build-impetoProto" onclick="switchBuild('impetoProto')" class="build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-white shadow-lg bg-sky-500 shadow-sky-500/30">
+                    Ímpeto (Protobelt)
+                </button>
+                <button id="btn-build-impetoBruiser" onclick="switchBuild('impetoBruiser')" class="build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    Bruiser (Ímpeto)
+                </button>
+                <button id="btn-build-firstStrike" onclick="switchBuild('firstStrike')" class="build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    Primeiro Ataque
+                </button>
+                <button id="btn-build-apEletro" onclick="switchBuild('apEletro')" class="build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    AP (Eletrocutar)
+                </button>
+                <button id="btn-build-gotaTech" onclick="switchBuild('gotaTech')" class="build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    Tecnologia de Gota
+                </button>
+            </div>
+
+            <!-- Conteúdo Dinâmico da Build -->
+            <div id="build-content" class="grid lg:grid-cols-2 gap-6 reveal">
+                <!-- Preenchido via JavaScript -->
+            </div>
+
+            <!-- Itens Iniciais & Primeiro B -->
+            <div class="grid md:grid-cols-2 gap-6 mt-8 reveal">
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-play text-emerald-400"></i> Saída da Base (Nível 1)
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3340.png" onerror="this.src='https://placehold.co/40x40/0F223D/38BDF8?text=Ward'" alt="Sentinela" class="w-10 h-10 rounded-lg">
+                            <div>
+                                <div class="font-bold text-white text-sm">Sentinela Invisível</div>
+                                <div class="text-xs text-emerald-400">Grátis</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-sky-500/10 border border-sky-400/30">
+                            <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/1102.png" onerror="this.src='https://placehold.co/40x40/0F223D/38BDF8?text=Azul'" alt="Andarilho das Brisas (Azul)" class="w-10 h-10 rounded-lg">
+                            <div>
+                                <div class="font-bold text-white text-sm">Andarilho das Brisas <span class="text-sky-400">(Azul)</span></div>
+                                <div class="text-xs text-amber-300">450g • Melhor em todas as builds</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i> Primeiro B
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/1082.png" onerror="this.src='https://placehold.co/40x40/0F223D/38BDF8?text=Seal'" alt="Lacre Sombrio" class="w-10 h-10 rounded-lg">
+                            <div>
+                                <div class="font-bold text-white text-sm">Lacre Sombrio</div>
+                                <div class="text-xs text-amber-300">350g</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/1001.png" onerror="this.src='https://placehold.co/40x40/0F223D/38BDF8?text=Bota'" alt="Botas" class="w-10 h-10 rounded-lg">
+                            <div>
+                                <div class="font-bold text-white text-sm">Botas</div>
+                                <div class="text-xs text-amber-300">300g</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                            <img src="https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3364.png" onerror="this.src='https://placehold.co/40x40/0F223D/38BDF8?text=Lens'" alt="Lente do Oráculo" class="w-10 h-10 rounded-lg">
+                            <div>
+                                <div class="font-bold text-white text-sm">Lente do Oráculo</div>
+                                <div class="text-xs text-emerald-400">Grátis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GUIA DE GAMEPLAY -->
+    <section id="gameplay" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Estratégia & Rotas</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Guia de Gameplay</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-freljord-ice to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6 reveal">
+                <!-- Early Game -->
+                <div class="glass-panel rounded-2xl p-7 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Early Game</h3>
+                        <span class="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-full">00:00 - 14:00</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Comece no <strong>Blue ou Red</strong> e faça um clear rápido de 3 campos (Buff > Buff > Sapo/Aqueous) para pegar Nível 3 cedo.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Ganke o Mid ou Bot com o <strong>W</strong> vindo por trás da parede para evitar sentinelas comuns.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1"></i> <span>Garanta os <strong>Aronguejos</strong> e o primeiro Dragão sozinho usando o sustain do Q.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Mid Game -->
+                <div class="glass-panel rounded-2xl p-7 border-t-4 border-t-sky-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Mid Game</h3>
+                        <span class="text-xs font-bold text-sky-400 bg-sky-400/10 px-2.5 py-1 rounded-full">14:00 - 25:00</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-400 mt-1"></i> <span>Controle a visão ao redor do <strong>Arauto e Dragões</strong> com Sentinelas de Controle.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-400 mt-1"></i> <span>Use sua mobilidade do W para criar vantagem numérica nas lutas laterais.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-400 mt-1"></i> <span>Sua passiva (<em>Chamado de Freljord</em>) acelera a derrubada de torres quando você ataca com seu ADC.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Late Game -->
+                <div class="glass-panel rounded-2xl p-7 border-t-4 border-t-purple-400">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display text-xl font-bold text-white">Late Game</h3>
+                        <span class="text-xs font-bold text-purple-400 bg-purple-400/10 px-2.5 py-1 rounded-full">25:00+</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Seu papel principal é <strong>proteger seu carry (peel)</strong> ou iniciar com W em alvos fora de posição.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Use o <strong>R dentro de moitas</strong> sem visão para forçar o uso de Flashes inimigos ou dar zoning no Barão.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Nunca morra antes de um objetivo épico: seu combo Q + Smite vence quase todos os duelos de Smite.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GALERIA DE SKINS -->
+    <section id="skins" class="py-24 bg-freljord-night/40 border-y border-sky-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Coleção Visual</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Galeria de Skins</h2>
+                <p class="text-slate-400">Clique em qualquer skin para visualizar em tela cheia com detalhes.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="skins-grid">
+                <!-- Preenchido via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. DICAS AVANÇADAS -->
+    <section id="dicas" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-freljord-ice text-xs font-bold tracking-[0.25em] uppercase">Suba de Elo</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4 text-white">Dicas Avançadas</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-freljord-ice to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 reveal">
+                <!-- Dica 1 -->
+                <div class="glass-panel rounded-2xl p-6 flex gap-4 glass-panel-hover">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center shrink-0 text-sky-400 text-xl">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg mb-1">Q + Smite sem erro</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Some o dano do seu <strong>Q (Consumir)</strong> com o dano do <strong>Smite</strong> antes da luta pelo objetivo. Quando a vida do Dragão ou Barão chegar nesse valor, aperte os dois juntos.</p>
+                    </div>
+                </div>
+
+                <!-- Dica 2 -->
+                <div class="glass-panel rounded-2xl p-6 flex gap-4 glass-panel-hover">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400 text-xl">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg mb-1">Gank de Bola de Neve Curva</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Você pode iniciar o W ainda na base ou atrás das galinhas e fazer curvas fechadas se parar de forçar o mouse logo no começo. Isso permite ângulos impossíveis para o time inimigo prever.</p>
+                    </div>
+                </div>
+
+                <!-- Dica 3 -->
+                <div class="glass-panel rounded-2xl p-6 flex gap-4 glass-panel-hover">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-400 text-xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg mb-1">Erro Comum: Segurar o R demais</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Contra campeões com controle de grupo (stuns/silêncios), recaste o R mais cedo para garantir pelo menos parte do dano ao invés de ter a habilidade cancelada sem causar impacto.</p>
+                    </div>
+                </div>
+
+                <!-- Dica 4 -->
+                <div class="glass-panel rounded-2xl p-6 flex gap-4 glass-panel-hover">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center shrink-0 text-rose-400 text-xl">
+                        <i class="fa-solid fa-dragon"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg mb-1">Fome de Objetivos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Lembre-se que a cura do Q é <strong>aumentada em 50%</strong> quando você está abaixo de 50% de vida. Use isso para sobreviver no fio da navalha em lutas perto de monstros da selva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-sky-500/15 bg-freljord-deep py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-snowflake text-freljord-ice text-2xl"></i>
+                <div>
+                    <div class="font-display font-bold text-white tracking-wider">NUNU & WILLUMP GUIDE</div>
+                    <div class="text-xs text-slate-500">Feito para jogadores de Freljord • Não afiliado à Riot Games.</div>
+                </div>
+            </div>
+            <div class="flex gap-6 text-sm text-slate-400">
+                <a href="#home" class="hover:text-freljord-glow transition-colors">Início</a>
+                <a href="#habilidades" class="hover:text-freljord-glow transition-colors">Habilidades</a>
+                <a href="#builds" class="hover:text-freljord-glow transition-colors">Builds</a>
+                <a href="#skins" class="hover:text-freljord-glow transition-colors">Skins</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para Visualizar Skin -->
+    <div id="skin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeSkinModal()">
+        <div class="relative max-w-5xl w-full glass-panel rounded-2xl overflow-hidden border border-sky-400/40" onclick="event.stopPropagation()">
+            <button onclick="closeSkinModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-sky-500 transition-colors flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <img id="modal-skin-img" src="" alt="Skin Preview" class="w-full max-h-[75vh] object-cover">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-freljord-night">
+                <div>
+                    <h3 id="modal-skin-title" class="font-display text-2xl font-bold text-white"></h3>
+                    <p id="modal-skin-desc" class="text-sm text-slate-400"></p>
+                </div>
+                <span id="modal-skin-badge" class="px-3 py-1 rounded-full bg-sky-500/20 text-freljord-glow text-xs font-bold uppercase w-fit"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script>
+        // ==========================================
+        // 1. DADOS DAS HABILIDADES
+        // ==========================================
+        const skillsData = {
+            P: {
+                key: 'Passiva',
+                name: 'Chamado de Freljord',
+                cooldown: '10s por alvo',
+                cost: 'Sem custo',
+                icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/passive/NunuPassive.png',
+                desc: 'Causar dano a campeões inimigos, monstros grandes ou estruturas concede a Willump e ao aliado próximo com maior velocidade de ataque um aumento de <strong>20% de Velocidade de Ataque</strong> e <strong>10% de Velocidade de Movimento</strong>. Enquanto ativo, os ataques de Willump causam dano em área (cleave).',
+                tip: 'Sempre ataque a torre ou o Barão junto com seu atirador (ADC) para multiplicar o DPS da equipe!'
+            },
+            Q: {
+                key: 'Q',
+                name: 'Consumir',
+                cooldown: '12s - 8s',
+                cost: '60 Mana',
+                icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuQ.png',
+                desc: 'Willump dá uma mordida em um inimigo. Contra <strong>monstros e tropas</strong>, causa até 1200 de dano verdadeiro e cura grande quantidade de vida. Contra <strong>campeões</strong>, causa dano mágico e também cura Willump.',
+                tip: 'A cura é aumentada em 50% quando você está abaixo de 50% de vida. Use para virar duelos na selva e garantir objetivos com Q + Smite.'
+            },
+            W: {
+                key: 'W',
+                name: 'A Maior Bola de Neve de Todas!',
+                cooldown: '14s',
+                cost: '50 - 70 Mana',
+                icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuW.png',
+                desc: 'Willump cria uma bola de neve que cresce em tamanho e velocidade conforme rola. Ao colidir com um campeão inimigo ou parede, ela explode, causando dano mágico e lançando os inimigos ao ar (knock-up).',
+                tip: 'Você pode soltar a bola de neve pressionando W novamente para que ela continue rolando sozinha em linha reta enquanto você desvia ou reposiciona.'
+            },
+            E: {
+                key: 'E',
+                name: 'Rajada de Bolas de Neve',
+                cooldown: '14s - 10s',
+                cost: '50 - 70 Mana',
+                icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuE.png',
+                desc: 'Nunu arremessa até 3 rajadas de bolas de neve que causam dano mágico e lentidão. Inimigos atingidos ficam marcados como <em>Nevados</em>. Após 3 segundos, Willump <strong>enraíza</strong> todos os inimigos próximos marcados.',
+                tip: 'Excelente para quebrar escudos de passivas (como Malzahar ou Yasuo) e garantir que o alvo não escape do seu Ultimate (R).'
+            },
+            R: {
+                key: 'R',
+                name: 'Zero Absoluto',
+                cooldown: '110s - 90s',
+                cost: '100 Mana',
+                icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/spell/NunuR.png',
+                desc: 'Nunu & Willump canalizam por até 3 segundos, ganhando um grande escudo e reduzindo a velocidade de todos os inimigos na área em até 95%. Ao final da canalização, explodem causando dano mágico massivo baseado no tempo carregado.',
+                tip: 'Ative o R dentro de moitas sem visão do inimigo! Eles não verão o círculo de perigo até ser tarde demais.'
+            }
+        };
+
+        function selectSkill(key) {
+            // Atualizar botões ativos
+            document.querySelectorAll('.skill-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-skill-${key}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const s = skillsData[key];
+            const card = document.getElementById('skill-detail-card');
+            if (!s || !card) return;
+            
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="relative shrink-0 mx-auto md:mx-0">
+                        <img src="${s.icon}" onerror="this.src='https://placehold.co/96x96/0F223D/38BDF8?text=${key}'" alt="${s.name}" class="w-24 h-24 rounded-2xl border-2 border-freljord-ice shadow-lg shadow-sky-500/30">
+                        <span class="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-md bg-sky-500 text-white text-xs font-bold uppercase">${s.key}</span>
+                    </div>
+                    <div class="flex-1 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${s.name}</h3>
+                            <div class="flex gap-3 text-xs font-medium">
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10"><i class="fa-regular fa-clock mr-1 text-freljord-ice"></i> ${s.cooldown}</span>
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10"><i class="fa-solid fa-droplet mr-1 text-blue-400"></i> ${s.cost}</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">${s.desc}</p>
+                        <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-400/20 flex gap-3 items-start">
+                            <i class="fa-solid fa-lightbulb text-amber-300 mt-1"></i>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-amber-300 block mb-0.5">Dica de Ouro</span>
+                                <p class="text-xs sm:text-sm text-sky-100">${s.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2. DADOS DAS BUILDS & RUNAS
+        // ==========================================
+        const buildsData = {
+            impetoProto: {
+                title: 'Nice Build com Ímpeto',
+                desc: 'Configuração versátil de Ímpeto Tempestuoso focada em mobilidade, aceleração de habilidade e resistência com Coração Congelado.',
+                runesPrimary: { tree: 'Feitiçaria', keystone: 'Ímpeto Tempestuoso', keystoneIcon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/PhaseRush/PhaseRush.png', list: ['Manto de Nimbus', 'Transcendência', 'Caminhar sobre as Águas'] },
+                runesSecondary: { tree: 'Precisão', list: ['Triunfo', 'Lenda: Aceleração'] },
+                shards: 'Vel. de Ataque • Força Adaptativa • Vida Escalável',
+                items: [
+                    { name: 'Explocinturão Hextec', role: '2650g • Dash & Engage', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3152.png' },
+                    { name: 'Coração Congelado', role: '2500g • Armadura & Mana', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3110.png' }
+                ]
+            },
+            impetoBruiser: {
+                title: 'Segunda Build Bruiser com Ímpeto',
+                desc: 'Focada em dano contínuo contra tanques com Liandry e muita mobilidade/armadura com Couraça do Defunto e Coração Congelado.',
+                runesPrimary: { tree: 'Feitiçaria', keystone: 'Ímpeto Tempestuoso', keystoneIcon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/PhaseRush/PhaseRush.png', list: ['Manto de Nimbus', 'Transcendência', 'Caminhar sobre as Águas'] },
+                runesSecondary: { tree: 'Precisão', list: ['Triunfo', 'Lenda: Aceleração'] },
+                shards: 'Vel. de Ataque • Força Adaptativa • Vida Escalável',
+                items: [
+                    { name: 'Tormento de Liandry', role: '3000g • Dano Contínuo', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/6653.png' },
+                    { name: 'Couraça do Defunto', role: '2900g • Velocidade & Engage', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3742.png' },
+                    { name: 'Coração Congelado', role: '2500g • Armadura & Anti-AS', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3110.png' }
+                ]
+            },
+            firstStrike: {
+                title: 'First Attack com Protobelt',
+                desc: 'Foco total em ouro extra e snowball agressivo combinando Primeiro Ataque com o dash do Explocinturão Hextec.',
+                runesPrimary: { tree: 'Inspiração', keystone: 'Primeiro Ataque', keystoneIcon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png', list: ['Reembolso', 'Tônico Triplo', 'Perspicácia Cósmica'] },
+                runesSecondary: { tree: 'Feitiçaria', list: ['Manto de Nimbus', 'Celeridade'] },
+                shards: 'Aceleração • Força Adaptativa • Vida Escalável',
+                items: [
+                    { name: 'Explocinturão Hextec', role: '2650g • Dash & Burst', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3152.png' },
+                    { name: 'Ápice da Tempestade', role: '2800g • Penetração & Burst', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/4646.png' },
+                    { name: 'Capuz da Morte de Rabadon', role: '3500g • Poder de Habilidade', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3089.png' },
+                    { name: 'Botas da Rapidez', role: '1000g • Mobilidade', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3009.png' },
+                    { name: 'Botas de Mercúrio / Galvanizadas', role: '1250g / 1200g • Situacional', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3111.png' }
+                ]
+            },
+            apEletro: {
+                title: 'Build AP com Eletrocutar (Thunderlord com Ápice)',
+                desc: 'Para explodir alvos frágeis instantaneamente! Inclui o Segundo B (Alternador Hextec + Botas Situacionais) e fechamento full AP.',
+                runesPrimary: { tree: 'Dominação', keystone: 'Eletrocutar', keystoneIcon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/Electrocute/Electrocute.png', list: ['Golpe Desleal', 'Lembranças Aterrorizantes', 'Caça Suprema'] },
+                runesSecondary: { tree: 'Feitiçaria', list: ['Manto de Nimbus', 'Caminhar sobre as Águas'] },
+                shards: 'Aceleração • Força Adaptativa • Vida',
+                items: [
+                    { name: 'Alternador Hextec (Segundo B)', role: '1100g • Pico de Dano', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3145.png' },
+                    { name: 'Surto da Tormenta', role: '2800g • Penetração & Burst', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/4646.png' },
+                    { name: 'Explocinturão Hextec', role: '2650g • Dash & Burst', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3152.png' },
+                    { name: 'Chama Sombria', role: '3200g • Dano Crítico Mágico', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/4645.png' },
+                    { name: 'Ampulheta de Zhonya', role: '3250g • Sobrevivência', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3157.png' },
+                    { name: 'Capuz da Morte de Rabadon', role: '3500g • Poder de Habilidade', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3089.png' }
+                ]
+            },
+            gotaTech: {
+                title: 'Tecnologia Nunu de Gota',
+                desc: 'Build diferenciada usando Lágrima da Deusa para fechar Aproximação Invernal (Fimbulwinter), garantindo escudos constantes com seu controle de grupo.',
+                runesPrimary: { tree: 'Feitiçaria', keystone: 'Ímpeto Tempestuoso', keystoneIcon: 'https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/PhaseRush/PhaseRush.png', list: ['Manto de Nimbus', 'Transcendência', 'Caminhar sobre as Águas'] },
+                runesSecondary: { tree: 'Precisão', list: ['Triunfo', 'Lenda: Aceleração'] },
+                shards: 'Vel. de Ataque • Força Adaptativa • Vida Escalável',
+                items: [
+                    { name: 'Explocinturão Hextec', role: '2650g • Dash & Engage', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3152.png' },
+                    { name: 'Lágrima da Deusa', role: '400g • Acúmulo de Mana', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3070.png' },
+                    { name: 'Mandato Imperial', role: '2400g • Dano em Equipe', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/4005.png' },
+                    { name: 'Aproximação Invernal (Fimbulwinter)', role: '2400g • Escudo & Vida', icon: 'https://ddragon.leagueoflegends.com/cdn/14.24.1/img/item/3121.png' }
+                ]
+            }
+        };
+
+        function switchBuild(type) {
+            document.querySelectorAll('.build-tab-btn').forEach(btn => {
+                btn.className = 'build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-white/5';
+            });
+            const activeBtn = document.getElementById(`btn-build-${type}`);
+            const accentClass = type === 'apEletro' ? 'bg-red-600 shadow-red-500/30' : 'bg-sky-500 shadow-sky-500/30';
+            if (activeBtn) {
+                activeBtn.className = `build-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-white shadow-lg ${accentClass}`;
+            }
+
+            const b = buildsData[type];
+            const container = document.getElementById('build-content');
+            if (!b || !container) return;
+
+            const runeColors = {
+                'Feitiçaria': { text: 'text-indigo-400', dot: 'text-indigo-400' },
+                'Precisão': { text: 'text-amber-400', dot: 'text-amber-400' },
+                'Dominação': { text: 'text-red-500', dot: 'text-red-500' },
+                'Inspiração': { text: 'text-cyan-400', dot: 'text-cyan-400' },
+                'Determinação': { text: 'text-emerald-400', dot: 'text-emerald-400' }
+            };
+            const pColor = runeColors[b.runesPrimary.tree] || { text: 'text-freljord-ice', dot: 'text-sky-400' };
+            const sColor = runeColors[b.runesSecondary.tree] || { text: 'text-emerald-400', dot: 'text-emerald-400' };
+
+            container.innerHTML = `
+                <div class="glass-panel rounded-2xl p-8 space-y-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-2">${b.title}</h3>
+                        <p class="text-sm text-slate-400">${b.desc}</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                            <div class="text-xs font-bold uppercase ${pColor.text} mb-2">${b.runesPrimary.tree} (Principal)</div>
+                            <div class="font-bold text-base mb-2 flex items-center gap-2 ${pColor.text}">
+                                <img src="${b.runesPrimary.keystoneIcon}" alt="${b.runesPrimary.keystone}" class="w-8 h-8 object-contain drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]">
+                                <span>${b.runesPrimary.keystone}</span>
+                            </div>
+                            <ul class="space-y-1.5 text-sm text-slate-300">
+                                ${b.runesPrimary.list.map(r => `<li><i class="fa-solid fa-circle text-[5px] ${pColor.dot} mr-2 align-middle"></i>${r}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                            <div class="text-xs font-bold uppercase ${sColor.text} mb-2">${b.runesSecondary.tree} (Secundária)</div>
+                            <ul class="space-y-2 text-sm text-slate-300 mt-3">
+                                ${b.runesSecondary.list.map(r => `<li><i class="fa-solid fa-circle text-[5px] ${sColor.dot} mr-2 align-middle"></i>${r}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-sky-500/10 border border-sky-400/20 rounded-xl p-3.5 text-xs text-freljord-frost font-medium">
+                        <i class="fa-solid fa-gem text-sky-400 mr-2"></i><strong>Fragmentos:</strong> ${b.shards}
+                    </div>
+                </div>
+
+                <!-- Itens -->
+                <div class="glass-panel rounded-2xl p-8">
+                    <h3 class="font-display text-xl font-bold text-white mb-6">Ordem de Itens Recomendada</h3>
+                    <div class="space-y-3">
+                        ${b.items.map((item, idx) => `
+                            <div class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 hover:border-sky-400/30 transition-colors">
+                                <span class="text-xs font-bold text-slate-500 w-5 text-center">${idx + 1}</span>
+                                <img src="${item.icon}" onerror="this.src='https://placehold.co/48x48/0F223D/38BDF8?text=Item'" alt="${item.name}" class="w-12 h-12 rounded-lg border border-sky-400/30">
+                                <div>
+                                    <div class="font-bold text-white text-sm">${item.name}</div>
+                                    <div class="text-xs text-slate-400">${item.role}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3. GALERIA DE SKINS
+        // ==========================================
+        const skins = [
+            { name: 'Nunu & Willump Noite Apavorante', rarity: 'Épica', desc: 'Atravessando a noite sombria com uma estética sombria e assustadora!', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_44.jpg' },
+            { name: 'Nunu & Willump Paladinos Cósmicos', rarity: 'Épica', desc: 'Guardiões das estrelas em uma jornada pelo cosmos.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_35.jpg' },
+            { name: 'Nunu & Mellump', rarity: 'Épica', desc: 'Uma aventura doce e zumbidora cheia de mel!', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_26.jpg' },
+            { name: 'Nunu & Willump Zumbi', rarity: 'Épica', desc: 'Sobrevivendo ao apocalipse zumbi com estilo.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_7.jpg' },
+            { name: 'TPA Nunu & Willump', rarity: 'Legado', desc: 'Comemorando o título mundial da Taipei Assassins.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_6.jpg' },
+            { name: 'Nunu & Willump Clássico', rarity: 'Padrão', desc: 'A aparência original dos heróis de Freljord.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_0.jpg' },
+            { name: 'Nunu & Willump Pé-Grande', rarity: 'Legado', desc: 'Willump como uma lenda peluda das florestas.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_1.jpg' },
+            { name: 'Nunu & Willump Natalino', rarity: 'Natal', desc: 'Prontos para entregar presentes pela neve.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_2.jpg' },
+            { name: 'Nunu & Willump Bicho-Papão', rarity: 'Legado', desc: 'Willump como um monstro peludo das histórias infantis.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_3.jpg' },
+            { name: 'Nunu & Willump Robótico', rarity: 'Lendária', desc: 'Uma dupla cibernética com dublagem e efeitos únicos.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_4.jpg' },
+            { name: 'Nunu & Willump Demolidor', rarity: 'Épica', desc: 'Prontos para demolir qualquer obstáculo na selva!', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_5.jpg' },
+            { name: 'Nunu & Willump de Papel', rarity: 'Épica', desc: 'Dobraduras de origami mágicas que ganham vida.', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_8.jpg' },
+            { name: 'Nunu & Willump Embalos no Espaço', rarity: 'Épica', desc: 'Ritmo intergaláctico e muita música cósmica!', img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_16.jpg' },
+        ];
+
+        function renderSkins() {
+            const grid = document.getElementById('skins-grid');
+            grid.innerHTML = skins.map(skin => `
+                <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer glass-panel-hover" onclick="openSkinModal('${skin.name}', '${skin.rarity}', '${skin.desc}', '${skin.img}')">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="${skin.img}" onerror="this.src='https://placehold.co/600x340/0F223D/38BDF8?text=${encodeURIComponent(skin.name)}'" alt="${skin.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-freljord-deep via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-sm text-[10px] font-bold uppercase text-freljord-glow border border-sky-400/30">${skin.rarity}</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display font-bold text-white text-lg group-hover:text-freljord-ice transition-colors">${skin.name}</h3>
+                        <p class="text-xs text-slate-400 mt-1 line-clamp-2">${skin.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openSkinModal(title, badge, desc, img) {
+            document.getElementById('modal-skin-title').textContent = title;
+            document.getElementById('modal-skin-badge').textContent = badge;
+            document.getElementById('modal-skin-desc').textContent = desc;
+            document.getElementById('modal-skin-img').src = img;
+            const modal = document.getElementById('skin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSkinModal() {
+            const modal = document.getElementById('skin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 4. EFEITO DE NEVE (CANVAS)
+        // ==========================================
+        function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 65 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 0.8,
+                d: Math.random() * 1 + 0.5,
+                vx: (Math.random() - 0.5) * 0.5
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.75)';
+                ctx.beginPath();
+                flakes.forEach(f => {
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+                });
+                ctx.fill();
+                update();
+                requestAnimationFrame(draw);
+            }
+
+            function update() {
+                flakes.forEach(f => {
+                    f.y += f.d;
+                    f.x += f.vx;
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                });
+            }
+            draw();
+        }
+
+        // ==========================================
+        // 5. UI INTERAÇÕES (NAVBAR, MOBILE & SCROLL)
+        // ==========================================
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                nav.classList.add('glass-panel', 'border-sky-500/20');
+                nav.classList.remove('border-transparent');
+            } else {
+                nav.classList.remove('glass-panel', 'border-sky-500/20');
+                nav.classList.add('border-transparent');
+            }
+
+            // Scroll Reveal
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em link
+        document.querySelectorAll('#mobile-menu a').forEach(a => {
+            a.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSkill('P');
+            switchBuild('impetoProto');
+            renderSkins();
+            initSnow();
+            // Trigger inicial do reveal
+            setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
+        });
+
+        // ==========================================
+        // 6. EFEITOS SONOROS (PASSIVA - CHAMADO DE FRELJORD)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (icon) {
+                icon.className = soundEnabled
+                    ? 'fa-solid fa-volume-high text-sm'
+                    : 'fa-solid fa-volume-xmark text-sm text-slate-500';
+            }
+            if (soundEnabled) playPassiveSound();
+        }
+
+        function playPassiveSound() {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const now = audioCtx.currentTime;
+                // Acorde cristalino/flauta mágica inspirado no "Chamado de Freljord"
+                const notes = [587.33, 880.0, 1174.66]; // D5, A5, D6
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = i === 0 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.045);
+                    gain.gain.setValueAtTime(0.001, now + i * 0.045);
+                    gain.gain.exponentialRampToValueAtTime(0.09 / (i + 1), now + i * 0.045 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.045);
+                    osc.stop(now + i * 0.045 + 0.48);
+                });
+            } catch (e) {
+                // Ignora caso o navegador bloqueie áudio
+            }
+        }
+
+        // Tocar som ao clicar em elementos interativos
+        document.addEventListener('click', (e) => {
+            const interactive = e.target.closest('button, a, [onclick], .glass-panel-hover');
+            if (interactive && interactive.id !== 'sound-toggle-btn') {
+                playPassiveSound();
+            }
+        });
+    </script>
+</body>
+</html>
